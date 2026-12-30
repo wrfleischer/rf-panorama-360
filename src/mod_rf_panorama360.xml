@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="module" client="site" method="upgrade">
+	<name>mod_rf_panorama360</name>
+	<author>Ralf Fleischer</author>
+	<authorUrl>https://ralf-fleischer.de</authorUrl>
+	<creationDate>2026-12-30</creationDate>
+	<copyright>(C) 2026 Ralf Fleischer</copyright>
+	<license>GNU General Public License version 2 or later; see LICENSE</license>
+	<version>1.0.0</version>
+	<description>MOD_RF_PANORAMA360_DESC</description>
+	<namespace path="src">RalfFleischer\Module\Panorama360</namespace>
+	<files>
+		<folder module="mod_rf_panorama360">services</folder>
+		<folder>forms</folder>
+		<folder>language</folder>
+		<folder>src</folder>
+		<folder>tmpl</folder>
+		<filename>LICENSE</filename>
+	</files>
+	<media destination="mod_rf_panorama360" folder="media">
+		<folder>css</folder>
+		<folder>js</folder>
+		<filename>joomla.asset.json</filename>
+		<filename>THIRD-PARTY.txt</filename>
+	</media>
+	<config>
+		<fields name="params">
+			<fieldset name="basic">
+				<field name="scenes" type="subform" label="MOD_RF_PANORAMA360_SCENES" description="MOD_RF_PANORAMA360_SCENES_DESC"
+					formsource="modules/mod_rf_panorama360/forms/scene.xml" multiple="true" min="1"
+					layout="joomla.form.field.subform.repeatable" buttons="add,remove,move" />
+			</fieldset>
+			<fieldset name="display" label="MOD_RF_PANORAMA360_DISPLAY">
+				<field name="ratio" type="list" label="MOD_RF_PANORAMA360_RATIO" default="16/9" validate="options">
+					<option value="16/9">16:9</option>
+					<option value="2/1">2:1</option>
+					<option value="21/9">21:9</option>
+					<option value="4/3">4:3</option>
+					<option value="1/1">1:1</option>
+				</field>
+				<field name="start" type="list" label="MOD_RF_PANORAMA360_START" description="MOD_RF_PANORAMA360_START_DESC" default="visible" validate="options">
+					<option value="visible">MOD_RF_PANORAMA360_START_VISIBLE</option>
+					<option value="click">MOD_RF_PANORAMA360_START_CLICK</option>
+				</field>
+				<field name="rotate" type="list" label="MOD_RF_PANORAMA360_ROTATE" description="MOD_RF_PANORAMA360_ROTATE_DESC" default="0.5" validate="options">
+					<option value="0">JNO</option>
+					<option value="0.5">MOD_RF_PANORAMA360_ROTATE_SLOW</option>
+					<option value="1">MOD_RF_PANORAMA360_ROTATE_MEDIUM</option>
+					<option value="2">MOD_RF_PANORAMA360_ROTATE_FAST</option>
+				</field>
+				<field name="controls" type="radio" layout="joomla.form.field.radio.switcher" label="MOD_RF_PANORAMA360_CONTROLS" default="1" filter="integer">
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+				<field name="scroll" type="radio" layout="joomla.form.field.radio.switcher" label="MOD_RF_PANORAMA360_SCROLL" description="MOD_RF_PANORAMA360_SCROLL_DESC" default="1" filter="integer">
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+			</fieldset>
+			<fieldset name="advanced">
+				<field name="layout" type="modulelayout" label="JFIELD_ALT_LAYOUT_LABEL" class="form-select" />
+				<field name="moduleclass_sfx" type="textarea" label="COM_MODULES_FIELD_MODULECLASS_SFX_LABEL" rows="3" validate="CssIdentifier" />
+			</fieldset>
+		</fields>
+	</config>
+	<updateservers>
+		<server type="extension" priority="1" name="RF Panorama 360 (GitHub)">https://raw.githubusercontent.com/wrfleischer/rf-panorama-360/main/updates.xml</server>
+	</updateservers>
+</extension>

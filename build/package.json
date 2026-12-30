@@ -1,0 +1,17 @@
+{
+  "name": "rf-panorama-360-build",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@photo-sphere-viewer/autorotate-plugin": "5.15.1",
+    "@photo-sphere-viewer/core": "5.15.1",
+    "@photo-sphere-viewer/equirectangular-video-adapter": "5.15.1",
+    "@photo-sphere-viewer/gyroscope-plugin": "5.15.1",
+    "@photo-sphere-viewer/markers-plugin": "5.15.1",
+    "@photo-sphere-viewer/video-plugin": "5.15.1",
+    "esbuild": "0.28.2"
+  }
+}

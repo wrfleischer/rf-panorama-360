@@ -1,0 +1,23 @@
+@import '@photo-sphere-viewer/core/index.css';
+@import '@photo-sphere-viewer/markers-plugin/index.css';
+@import '@photo-sphere-viewer/video-plugin/index.css';
+
+.rf-pin {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #0b5c78;
+  color: #fff;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 45%);
+  cursor: pointer;
+}
+.rf-pin::before { font: 700 18px/1 system-ui, sans-serif; content: 'i'; }
+.rf-pin--link::before { content: '↗'; }
+.rf-pin--scene { background: #b4460f; }
+.rf-pin--scene::before { content: '➜'; }
+.rf-pin:hover { filter: brightness(1.2); }
+.rf-pin:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }

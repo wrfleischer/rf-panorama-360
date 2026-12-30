@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<form>
+	<fieldset name="spot" addfieldprefix="RalfFleischer\Module\Panorama360\Site\Field">
+		<field name="position" type="position" label="MOD_RF_PANORAMA360_POSITION" />
+		<field name="text" type="textarea" rows="2" filter="string" label="MOD_RF_PANORAMA360_TEXT" />
+		<field name="action" type="list" label="MOD_RF_PANORAMA360_ACTION" default="text" validate="options">
+			<option value="text">MOD_RF_PANORAMA360_ACTION_TEXT</option>
+			<option value="link">MOD_RF_PANORAMA360_ACTION_LINK</option>
+			<option value="scene">MOD_RF_PANORAMA360_ACTION_SCENE</option>
+		</field>
+		<field name="link" type="text" filter="string" label="MOD_RF_PANORAMA360_LINK" description="MOD_RF_PANORAMA360_LINK_DESC" showon="action:link" />
+		<field name="newtab" type="list" label="MOD_RF_PANORAMA360_NEWTAB" default="1" filter="integer" showon="action:link">
+			<option value="0">JNO</option>
+			<option value="1">JYES</option>
+		</field>
+		<field name="scene" type="number" min="1" step="1" filter="integer" label="MOD_RF_PANORAMA360_TARGET" description="MOD_RF_PANORAMA360_TARGET_DESC" showon="action:scene" />
+	</fieldset>
+</form>

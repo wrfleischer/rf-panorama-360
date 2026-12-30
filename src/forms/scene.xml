@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<form>
+	<fieldset name="scene" addfieldprefix="RalfFleischer\Module\Panorama360\Site\Field">
+		<field name="title" type="text" label="MOD_RF_PANORAMA360_TITLE" description="MOD_RF_PANORAMA360_TITLE_DESC" />
+		<field name="kind" type="list" label="MOD_RF_PANORAMA360_KIND" default="image" validate="options">
+			<option value="image">MOD_RF_PANORAMA360_KIND_IMAGE</option>
+			<option value="video">MOD_RF_PANORAMA360_KIND_VIDEO</option>
+		</field>
+		<field name="image" type="media" types="images" label="MOD_RF_PANORAMA360_IMAGE" description="MOD_RF_PANORAMA360_IMAGE_DESC" showon="kind:image" />
+		<field name="video" type="media" types="videos" label="MOD_RF_PANORAMA360_VIDEO" description="MOD_RF_PANORAMA360_VIDEO_DESC" showon="kind:video" />
+		<field name="autoplay" type="list" label="MOD_RF_PANORAMA360_AUTOPLAY" default="0" filter="integer" showon="kind:video">
+			<option value="0">JNO</option>
+			<option value="1">MOD_RF_PANORAMA360_AUTOPLAY_MUTED</option>
+		</field>
+		<field name="preview" type="media" types="images" label="MOD_RF_PANORAMA360_PREVIEW" description="MOD_RF_PANORAMA360_PREVIEW_DESC" />
+		<field name="view" type="position" label="MOD_RF_PANORAMA360_VIEW" description="MOD_RF_PANORAMA360_VIEW_DESC" />
+		<field name="spots" type="subform" label="MOD_RF_PANORAMA360_SPOTS" formsource="modules/mod_rf_panorama360/forms/spot.xml"
+			multiple="true" min="0" layout="joomla.form.field.subform.repeatable" buttons="add,remove,move" />
+	</fieldset>
+</form>

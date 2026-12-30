@@ -1,0 +1,14 @@
+.rf-picker {
+  width: min(1100px, 94vw);
+  padding: 1.25rem;
+  border: 0;
+  border-radius: .5rem;
+  background: var(--body-bg, #fff);
+  color: var(--body-color, #22262a);
+}
+.rf-picker::backdrop { background: rgb(0 0 0 / 60%); }
+.rf-picker__title { margin: 0 0 .25rem; }
+.rf-picker__hint { margin: 0 0 .75rem; }
+.rf-picker__view { height: min(560px, 60vh); background: #10242c; }
+.rf-picker__bar { display: flex; gap: .5rem; align-items: center; justify-content: flex-end; margin-top: 1rem; }
+.rf-picker__value { margin-inline-end: auto; font-variant-numeric: tabular-nums; }

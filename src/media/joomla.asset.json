@@ -1,0 +1,13 @@
+{
+  "$schema": "https://developer.joomla.org/schemas/json-schema/web_assets.json",
+  "name": "mod_rf_panorama360",
+  "version": "1.0.0",
+  "license": "GPL-2.0-or-later",
+  "assets": [
+    { "name": "mod_rf_panorama360.viewer", "type": "style", "uri": "mod_rf_panorama360/viewer.css" },
+    { "name": "mod_rf_panorama360.site", "type": "style", "uri": "mod_rf_panorama360/site.css" },
+    { "name": "mod_rf_panorama360.admin", "type": "style", "uri": "mod_rf_panorama360/admin.css" },
+    { "name": "mod_rf_panorama360.site", "type": "script", "uri": "mod_rf_panorama360/site.js", "attributes": { "type": "module" } },
+    { "name": "mod_rf_panorama360.admin", "type": "script", "uri": "mod_rf_panorama360/admin.js", "dependencies": ["core"], "attributes": { "type": "module" } }
+  ]
+}

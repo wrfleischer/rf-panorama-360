@@ -1,0 +1,44 @@
+.rf-pano { margin-block: 1rem; }
+.rf-pano__stage {
+  position: relative;
+  aspect-ratio: var(--rf-pano-ratio, 16/9);
+  min-height: 220px;
+  width: 100%;
+  overflow: hidden;
+  background: #10242c;
+}
+.rf-pano__view, .rf-pano__start { position: absolute; inset: 0; width: 100%; height: 100%; }
+.rf-pano__start {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: #10242c center / cover no-repeat;
+  cursor: pointer;
+}
+.rf-pano__start[hidden] { display: none; }
+.rf-pano__badge {
+  padding: .75rem 1.25rem;
+  border-radius: 2rem;
+  background: #0b5c78;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.rf-pano__start:hover .rf-pano__badge { background: #084559; }
+.rf-pano__start:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
+.is-loading .rf-pano__badge { opacity: .6; }
+.rf-pano__note { position: absolute; inset: auto 1rem 1rem; margin: 0; color: #fff; }
+.rf-pano__scenes { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+.rf-pano__scenes button {
+  min-height: 44px;
+  padding: .5rem 1rem;
+  border: 1px solid currentcolor;
+  border-radius: .375rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.rf-pano__scenes button[aria-pressed="true"] { border-color: #0b5c78; background: #0b5c78; color: #fff; }
+.rf-pano__scenes button:focus-visible { outline: 3px solid #0b5c78; outline-offset: 2px; }

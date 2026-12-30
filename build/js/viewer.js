@@ -59,10 +59,17 @@ export class Panorama {
     // Photos can be swapped inside the running viewer. Videos need their own adapter.
     if (this.viewer && previous?.kind === 'image' && scene.kind === 'image') {
       this.markers.clearMarkers();
+      const autorotate = this.viewer.getPlugin(AutorotatePlugin);
+      const turning = autorotate?.isEnabled();
       const done = await this.viewer
         .setPanorama(scene.url, { caption: escapeHtml(scene.title) || null, position: angles(scene.view ?? { yaw: 0, pitch: 0 }) })
         .catch(() => false);
-      if (done !== false && this.index === index) this.markers.setMarkers(this.pins(scene));
+      if (done === false || this.index !== index) return;
+      this.markers.setMarkers(this.pins(scene));
+      // The viewer stops the rotation when it changes the photo and does not resume by itself.
+      // The idle timer respects visitors who switched the rotation off.
+      if (turning) autorotate.start();
+      else this.viewer.resetIdleTimer();
       return;
     }
 

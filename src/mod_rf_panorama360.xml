@@ -6,7 +6,7 @@
 	<creationDate>2026-12-30</creationDate>
 	<copyright>(C) 2026 Ralf Fleischer</copyright>
 	<license>GNU General Public License version 2 or later; see LICENSE</license>
-	<version>1.0.0</version>
+	<version>1.0.1</version>
 	<description>MOD_RF_PANORAMA360_DESC</description>
 	<namespace path="src">RalfFleischer\Module\Panorama360</namespace>
 	<files>

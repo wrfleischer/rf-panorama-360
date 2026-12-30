@@ -29,7 +29,8 @@ $json    = json_encode($config, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_SLA
     <div class="rf-pano__stage">
         <div class="rf-pano__view"></div>
         <button type="button" class="rf-pano__start"<?php echo $preview; ?> hidden>
-            <span class="rf-pano__badge"><?php echo $escape(Text::_('MOD_RF_PANORAMA360_OPEN')); ?></span>
+            <span class="rf-pano__title"<?php echo $first['title'] === '' ? ' hidden' : ''; ?>><?php echo $escape($first['title']); ?></span>
+            <span class="rf-pano__badge"><?php echo $escape($config['lang'][$first['kind'] === 'video' ? 'openVideo' : 'openImage']); ?></span>
         </button>
         <noscript><p class="rf-pano__note"><?php echo $escape(Text::_('MOD_RF_PANORAMA360_NOSCRIPT')); ?></p></noscript>
     </div>

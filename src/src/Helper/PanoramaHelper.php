@@ -26,6 +26,7 @@ class PanoramaHelper
         $scenes  = [];
         $numbers = [];
         $number  = 0;
+        $start   = $params->get('start') === 'click' ? 'click' : 'visible';
 
         foreach ((array) $params->get('scenes', []) as $row) {
             $row = (object) $row;
@@ -44,6 +45,8 @@ class PanoramaHelper
                 'kind'     => $video ? 'video' : 'image',
                 'url'      => $url,
                 'preview'  => self::mediaUrl((string) ($row->preview ?? '')),
+                // Each scene can differ from the general setting.
+                'wait'     => (($row->start ?? '') ?: $start) === 'click',
                 'autoplay' => $video && !empty($row->autoplay),
                 'view'     => self::position((string) ($row->view ?? '')),
                 'spots'    => (array) ($row->spots ?? []),
@@ -61,7 +64,6 @@ class PanoramaHelper
         return [
             'scenes'   => $scenes,
             'ratio'    => \in_array($ratio, self::RATIOS, true) ? $ratio : '16/9',
-            'start'    => $params->get('start') === 'click' ? 'click' : 'visible',
             'rotate'   => max(0.0, min(5.0, (float) $params->get('rotate', 0.5))),
             'controls' => (bool) $params->get('controls', 1),
             'scroll'   => (bool) $params->get('scroll', 1),
@@ -158,7 +160,7 @@ class PanoramaHelper
 
         foreach ([
             'zoom', 'zoomOut', 'zoomIn', 'moveUp', 'moveDown', 'moveLeft', 'moveRight', 'description', 'fullscreen', 'loading', 'menu', 'close',
-            'twoFingers', 'ctrlZoom', 'loadError', 'webglError', 'autorotate', 'gyroscope', 'videoPlay', 'videoVolume', 'soundOn',
+            'twoFingers', 'ctrlZoom', 'loadError', 'webglError', 'autorotate', 'gyroscope', 'videoPlay', 'videoVolume', 'soundOn', 'openImage', 'openVideo',
         ] as $key) {
             $texts[$key] = Text::_('MOD_RF_PANORAMA360_JS_' . strtoupper($key));
         }

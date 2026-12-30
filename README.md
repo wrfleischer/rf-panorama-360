@@ -2,14 +2,14 @@
 
 Joomla-Modul für 360°-Bilder und 360°-Videos, mit Hotspots und Rundgang.
 
-Version 1.1.0 · Joomla 5.2 oder neuer und Joomla 6 · PHP 8.1 oder neuer
+Version 1.2.0 · Joomla 5.2 oder neuer und Joomla 6 · PHP 8.1 oder neuer
 
 ## Was es kann
 - 360°-Bilder (JPG, PNG, WebP) und 360°-Videos (MP4), auch gemischt in einem Modul
 - Hotspots: Text zeigen, Link öffnen oder zur nächsten Aufnahme wechseln (Rundgang)
 - Position eines Hotspots im Backend direkt im Bild anklicken
 - Vollbild, Zoom, automatische Drehung, Umsehen durch Bewegen des Handys (nur über https)
-- Auf Wunsch wird erst nach einem Klick geladen
+- Auf Wunsch zuerst ein Vorschaubild, geladen wird nach einem Klick: allgemein oder einzeln pro Aufnahme einstellbar
 - Läuft mit jedem Template, mehrere Module pro Seite sind möglich
 - Keine Verbindung zu fremden Servern, alle Dateien liegen auf der eigenen Seite
 - Deutsch und Englisch
@@ -23,7 +23,7 @@ Version 1.1.0 · Joomla 5.2 oder neuer und Joomla 6 · PHP 8.1 oder neuer
 ## Aufnahmen vorbereiten
 - Bilder und Videos müssen **equirektangular im Seitenverhältnis 2:1** vorliegen. Aufnahmen von 360°-Kameras vorher im Programm des Herstellers als 360°-Bild oder 360°-Video exportieren.
 - Videos als **MP4 mit H.264** speichern. Sehr große Videos laufen auf vielen Handys nicht flüssig.
-- Bei großen Dateien „Erst nach Klick“ einstellen und ein kleines Vorschaubild wählen.
+- Bei großen Dateien unter „Start“ die Option „Zuerst Vorschaubild, laden nach Klick“ einstellen und kleine Vorschaubilder wählen.
 
 ## Rundgang
 Beim Hotspot „Zu anderer Aufnahme wechseln“ wählen und die Nummer der Aufnahme eintragen (1 = erste in der Liste). Nach dem Umsortieren die Nummern prüfen.

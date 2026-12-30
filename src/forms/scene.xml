@@ -13,6 +13,11 @@
 			<option value="1">MOD_RF_PANORAMA360_AUTOPLAY_MUTED</option>
 		</field>
 		<field name="preview" type="media" types="images" label="MOD_RF_PANORAMA360_PREVIEW" description="MOD_RF_PANORAMA360_PREVIEW_DESC" />
+		<field name="start" type="list" label="MOD_RF_PANORAMA360_START" description="MOD_RF_PANORAMA360_SCENE_START_DESC" default="" validate="options">
+			<option value="">MOD_RF_PANORAMA360_START_GENERAL</option>
+			<option value="visible">MOD_RF_PANORAMA360_START_VISIBLE</option>
+			<option value="click">MOD_RF_PANORAMA360_START_CLICK</option>
+		</field>
 		<field name="view" type="position" label="MOD_RF_PANORAMA360_VIEW" description="MOD_RF_PANORAMA360_VIEW_DESC" />
 		<field name="spots" type="subform" label="MOD_RF_PANORAMA360_SPOTS" formsource="modules/mod_rf_panorama360/forms/spot.xml"
 			multiple="true" min="0" layout="joomla.form.field.subform.repeatable" buttons="add,remove,move" />

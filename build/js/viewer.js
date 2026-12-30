@@ -86,6 +86,13 @@ export class Panorama {
     this.create(scene);
   }
 
+  /** Stops everything, so that a video does not keep playing behind the preview. */
+  close() {
+    this.viewer?.destroy();
+    this.viewer = null;
+    this.index = -1;
+  }
+
   pins(scene) {
     const { scenes } = this.config;
     return scene.spots.map((spot, i) => {

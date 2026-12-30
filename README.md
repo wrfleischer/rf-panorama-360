@@ -2,7 +2,7 @@
 
 Joomla-Modul für 360°-Bilder und 360°-Videos, mit Hotspots und Rundgang.
 
-Version 1.0.1 · Joomla 5.2 oder neuer und Joomla 6 · PHP 8.1 oder neuer
+Version 1.1.0 · Joomla 5.2 oder neuer und Joomla 6 · PHP 8.1 oder neuer
 
 ## Was es kann
 - 360°-Bilder (JPG, PNG, WebP) und 360°-Videos (MP4), auch gemischt in einem Modul

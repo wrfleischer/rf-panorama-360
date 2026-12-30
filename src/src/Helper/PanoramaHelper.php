@@ -158,7 +158,7 @@ class PanoramaHelper
 
         foreach ([
             'zoom', 'zoomOut', 'zoomIn', 'moveUp', 'moveDown', 'moveLeft', 'moveRight', 'description', 'fullscreen', 'loading', 'menu', 'close',
-            'twoFingers', 'ctrlZoom', 'loadError', 'webglError', 'autorotate', 'gyroscope', 'videoPlay', 'videoVolume',
+            'twoFingers', 'ctrlZoom', 'loadError', 'webglError', 'autorotate', 'gyroscope', 'videoPlay', 'videoVolume', 'soundOn',
         ] as $key) {
             $texts[$key] = Text::_('MOD_RF_PANORAMA360_JS_' . strtoupper($key));
         }

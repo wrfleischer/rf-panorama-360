@@ -39,6 +39,15 @@ function pin(spot, id, label, activate) {
   };
 }
 
+/** Every browser answers this differently. If one gives no answer, sound is assumed. */
+function hasSound(video) {
+  if (!video) return false;
+  if ('mozHasAudio' in video) return video.mozHasAudio;
+  if (video.audioTracks) return video.audioTracks.length > 0;
+  if ('webkitAudioDecodedByteCount' in video) return video.webkitAudioDecodedByteCount > 0;
+  return true;
+}
+
 export class Panorama {
   constructor(container, config, onScene = () => {}) {
     this.container = container;
@@ -98,6 +107,7 @@ export class Panorama {
     const { config } = this;
     const video = scene.kind === 'video';
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const auto = video && scene.autoplay && !calm;
     const rotate = !video && config.rotate > 0;
     const plugins = [[MarkersPlugin, { markers: this.pins(scene) }], GyroscopePlugin];
 
@@ -112,7 +122,7 @@ export class Panorama {
 
     this.viewer = new Viewer({
       container: this.container,
-      adapter: video ? [EquirectangularVideoAdapter, { autoplay: scene.autoplay && !calm, muted: scene.autoplay }] : undefined,
+      adapter: video ? [EquirectangularVideoAdapter, { autoplay: auto, muted: auto }] : undefined,
       panorama: video ? { source: scene.url } : scene.url,
       caption: escapeHtml(scene.title) || undefined,
       defaultYaw: deg(scene.view?.yaw ?? 0),
@@ -123,10 +133,34 @@ export class Panorama {
       plugins,
       lang: config.lang,
     });
+    if (auto) this.offerSound(this.viewer);
     this.markers = this.viewer.getPlugin(MarkersPlugin);
     this.markers.addEventListener('select-marker', ({ marker }) => {
       const { spot } = marker.data;
       if (spot.action !== 'text') this.activate(spot, marker.id);
+    });
+  }
+
+  /** Browsers only start videos muted. The visitor gets a button, unless the video has no sound at all. */
+  offerSound(viewer) {
+    const player = viewer.getPlugin(VideoPlugin);
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'rf-sound psv--capture-event';
+    button.textContent = this.config.lang.soundOn;
+    button.addEventListener('keydown', (event) => event.stopPropagation());
+    button.addEventListener('click', () => player.setMute(false));
+
+    const onProgress = () => {
+      if (!player.isPlaying() || !hasSound(player.video)) return;
+      player.removeEventListener('progress', onProgress);
+      if (player.getVolume() === 0) viewer.container.append(button);
+    };
+    player.addEventListener('progress', onProgress);
+    player.addEventListener('volume-change', ({ volume }) => {
+      if (volume === 0) return;
+      player.removeEventListener('progress', onProgress);
+      button.remove();
     });
   }
 }

@@ -2,6 +2,26 @@
 @import '@photo-sphere-viewer/markers-plugin/index.css';
 @import '@photo-sphere-viewer/video-plugin/index.css';
 
+/* Above the control bar and its progress line */
+.rf-sound {
+  position: absolute;
+  z-index: 80;
+  bottom: 64px;
+  left: 50%;
+  min-height: 44px;
+  padding: .5rem 1.25rem;
+  transform: translateX(-50%);
+  border: 2px solid #fff;
+  border-radius: 2rem;
+  background: #0b5c78;
+  color: #fff;
+  font: 600 1rem/1.2 system-ui, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.rf-sound:hover { background: #084559; }
+.rf-sound:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
 .rf-pin {
   display: grid;
   place-items: center;

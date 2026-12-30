@@ -8,7 +8,7 @@
 		</field>
 		<field name="image" type="media" types="images" label="MOD_RF_PANORAMA360_IMAGE" description="MOD_RF_PANORAMA360_IMAGE_DESC" showon="kind:image" />
 		<field name="video" type="media" types="videos" label="MOD_RF_PANORAMA360_VIDEO" description="MOD_RF_PANORAMA360_VIDEO_DESC" showon="kind:video" />
-		<field name="autoplay" type="list" label="MOD_RF_PANORAMA360_AUTOPLAY" default="0" filter="integer" showon="kind:video">
+		<field name="autoplay" type="list" label="MOD_RF_PANORAMA360_AUTOPLAY" description="MOD_RF_PANORAMA360_AUTOPLAY_DESC" default="0" filter="integer" showon="kind:video">
 			<option value="0">JNO</option>
 			<option value="1">MOD_RF_PANORAMA360_AUTOPLAY_MUTED</option>
 		</field>

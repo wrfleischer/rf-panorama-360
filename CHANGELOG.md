@@ -1,5 +1,8 @@
 # Änderungen
 
+## 1.2.1 – 30.12.2026
+- Fehlende Vorschaubilder werden beim Speichern des Moduls automatisch erstellt, für Bilder und Videos.
+
 ## 1.2.0 – 30.12.2026
 - „Zuerst Vorschaubild, laden nach Klick“ gilt jetzt auch beim Wechsel zu einer anderen Aufnahme. Hotspots wechseln weiter direkt.
 - Der Start lässt sich pro Aufnahme einzeln festlegen.

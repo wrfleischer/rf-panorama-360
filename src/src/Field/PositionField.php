@@ -26,7 +26,7 @@ class PositionField extends FormField
         $wa->getRegistry()->addExtensionRegistryFile('mod_rf_panorama360');
         $wa->useStyle('mod_rf_panorama360.viewer')->useStyle('mod_rf_panorama360.admin')->useScript('mod_rf_panorama360.admin');
 
-        foreach (['PICK_TITLE', 'PICK_HINT', 'PICK_APPLY', 'PICK_CANCEL', 'PICK_NOFILE', 'JS_LOADERROR'] as $key) {
+        foreach (['PICK_TITLE', 'PICK_HINT', 'PICK_APPLY', 'PICK_CANCEL', 'PICK_NOFILE', 'JS_LOADERROR', 'PREVIEW_BUSY', 'PREVIEW_FAILED'] as $key) {
             Text::script('MOD_RF_PANORAMA360_' . $key);
         }
 

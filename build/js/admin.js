@@ -85,3 +85,102 @@ document.addEventListener('click', (event) => {
   const button = event.target.closest?.('[data-rf-pick]');
   if (button) pick(button);
 });
+
+// Missing preview images are created when the module is saved.
+const FOLDER = 'rf-panorama-360';
+const skipped = new Set();
+
+function hash(value) {
+  let h = 0x811c9dc5;
+  for (const char of value) h = Math.imul(h ^ char.codePointAt(0), 0x01000193) >>> 0;
+  return h.toString(16).padStart(8, '0');
+}
+
+/** Scenes that wait for a click and have no preview, or an outdated one made by this module. */
+function missingPreviews() {
+  const general = document.querySelector('select[name$="[params][start]"], select[name="params[start]"]')?.value;
+  const jobs = [];
+  document.querySelectorAll('select[name$="[kind]"]').forEach((kind) => {
+    const row = kind.closest('.subform-repeatable-group');
+    const field = row?.querySelector('input[name$="[preview]"]');
+    const media = field && findMedia(kind);
+    if (!media || (row.querySelector('select[name$="[start]"]')?.value || general) !== 'click') return;
+    const view = row.querySelector('input[name$="[view]"]')?.value ?? '';
+    const id = hash(`${media.url.slice(Joomla.getOptions('system.paths').rootFull.length)}|${view.replace(/\s/g, '')}`);
+    const current = field.value.split('#')[0];
+    if (skipped.has(id) || (current && (!current.includes(`/${FOLDER}/`) || current.endsWith(`-${id}.jpg`)))) return;
+    const name = decodeURIComponent(media.url.split('/').pop()).replace(/\.[^.]*$/, '').normalize('NFKD').replace(/\p{M}/gu, '').replace(/[^a-z0-9]+/gi, '-').replace(/^-+|-+$/g, '').toLowerCase().slice(0, 50);
+    jobs.push({ id, field, media: { ...media, start: parse(view) }, name: `${name || 'panorama'}-${id}.jpg` });
+  });
+  return jobs;
+}
+
+/** Joomla's own media manager stores the file, including its permission checks. */
+async function store(path, data) {
+  const token = Joomla.getOptions('csrf.token');
+  const response = await fetch(`${Joomla.getOptions('system.paths').baseFull}index.php?option=com_media&format=json&task=api.files&path=${encodeURIComponent(`local-images:${path}`)}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': token },
+    body: JSON.stringify({ ...data, [token]: 1 }),
+  });
+  // 409: folder or file is already there
+  if (!response.ok && response.status !== 409) throw new Error(`${response.status} ${(await response.json().catch(() => ({}))).message ?? ''}`);
+}
+
+async function createPreviews(jobs) {
+  const dialog = document.createElement('dialog');
+  dialog.className = 'rf-picker rf-picker--busy';
+  dialog.setAttribute('role', 'status');
+  dialog.addEventListener('cancel', (event) => event.preventDefault());
+  document.body.append(dialog);
+  dialog.showModal();
+  let failed = 0;
+  try {
+    const { snapshot } = await import(`./viewer.js${new URL(import.meta.url).search}`);
+    await store('/', { name: FOLDER });
+    for (const [i, { id, field, media, name }] of jobs.entries()) {
+      dialog.textContent = text('PREVIEW_BUSY').replace('%1$s', i + 1).replace('%2$s', jobs.length);
+      try {
+        const image = await snapshot(media);
+        await store(`/${FOLDER}`, { name, content: image.split(',')[1] });
+        const value = `images/${FOLDER}/${name}#joomlaImage://local-images/${FOLDER}/${name}?width=1600&height=900`;
+        Joomla.selectedMediaFile ??= {};
+        const element = field.closest('joomla-field-media');
+        if (element?.setValue) element.setValue(value);
+        else field.value = value;
+      } catch (error) {
+        failed++;
+        skipped.add(id);
+        console.error('RF Panorama 360:', error);
+      }
+    }
+  } catch (error) {
+    failed = jobs.length;
+    jobs.forEach(({ id }) => skipped.add(id));
+    console.error('RF Panorama 360:', error);
+  }
+  dialog.close();
+  dialog.remove();
+  return failed;
+}
+
+function watchSaving() {
+  const submit = Joomla.submitbutton;
+  let busy = false;
+  Joomla.submitbutton = async function (task, ...rest) {
+    if (busy) return undefined;
+    const jobs = /\.(apply|save\w*)$/.test(task) ? missingPreviews() : [];
+    if (!jobs.length) return submit.call(this, task, ...rest);
+    busy = true;
+    const failed = await createPreviews(jobs);
+    busy = false;
+    if (!failed) return submit.call(this, task, ...rest);
+    // Nothing is lost: the next click on "Save" goes through without these previews.
+    Joomla.renderMessages({ warning: [text('PREVIEW_FAILED')] });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return undefined;
+  };
+}
+
+if (document.readyState === 'complete') watchSaving();
+else window.addEventListener('load', watchSaving);

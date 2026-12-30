@@ -172,6 +172,56 @@ export class Panorama {
   }
 }
 
+/** Regular photo of the opening view, used as preview image. The browser renders it, also from very large files. */
+export async function snapshot({ url, video, start }, width = 1600, height = 900) {
+  const container = document.createElement('div');
+  container.style.cssText = `position:fixed;top:0;left:-${width + 100}px;width:${width}px;height:${height}px`;
+  document.body.append(container);
+  let viewer = null;
+  try {
+    viewer = new Viewer({
+      container,
+      adapter: video ? [EquirectangularVideoAdapter, { muted: true }] : undefined,
+      panorama: video ? { source: url } : url,
+      defaultYaw: deg(start?.yaw ?? 0),
+      defaultPitch: deg(start?.pitch ?? 0),
+      navbar: false,
+      rendererParameters: { preserveDrawingBuffer: true },
+      plugins: video ? [[VideoPlugin, { progressbar: false, bigbutton: false }]] : [],
+    });
+    await new Promise((resolve, reject) => {
+      viewer.addEventListener('ready', resolve, { once: true });
+      viewer.addEventListener('panorama-error', ({ error }) => reject(error), { once: true });
+      setTimeout(() => reject(new Error('Timeout')), 120000);
+    });
+    if (video) await seek(viewer.getPlugin(VideoPlugin).video);
+    // The texture reaches the canvas with the next frames.
+    for (let i = 0; i < 5; i++) {
+      viewer.needsUpdate();
+      await new Promise(requestAnimationFrame);
+    }
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    canvas.getContext('2d').drawImage(container.querySelector('canvas'), 0, 0, width, height);
+    return canvas.toDataURL('image/jpeg', 0.82);
+  } finally {
+    viewer?.destroy();
+    container.remove();
+  }
+}
+
+/** Many videos begin with a black frame, therefore a moment later is used. */
+async function seek(video) {
+  const frame = new Promise((resolve) => {
+    if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(resolve);
+    else video.addEventListener('seeked', () => setTimeout(resolve, 300), { once: true });
+    setTimeout(resolve, 15000);
+  });
+  video.currentTime = Math.min(1, (video.duration || 0) / 2);
+  await frame;
+}
+
 /** Viewer for the backend dialog: a click moves the pin. */
 export function createPicker(container, { url, video, start, lang, onPick }) {
   const place = (at) => ({ id: 'pick', html: '<span class="rf-pin rf-pin--text"></span>', position: angles(at), size: { width: 36, height: 36 }, anchor: 'center center' });

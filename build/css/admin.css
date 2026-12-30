@@ -12,3 +12,4 @@
 .rf-picker__view { height: min(560px, 60vh); background: #10242c; }
 .rf-picker__bar { display: flex; gap: .5rem; align-items: center; justify-content: flex-end; margin-top: 1rem; }
 .rf-picker__value { margin-inline-end: auto; font-variant-numeric: tabular-nums; }
+.rf-picker--busy { width: min(480px, 90vw); padding: 2rem; font-size: 1.1rem; text-align: center; }
